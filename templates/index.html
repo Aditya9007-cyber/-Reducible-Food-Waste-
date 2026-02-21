@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTITWA - Food Waste Redistribution Platform</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">🌱 ASTITWA</a>
+            <ul class="menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/calc.html">📊 Calculate Waste</a></li>
+                <li><a href="/donate.html">🥗 Donate Vegetables</a></li>
+                <li><a href="/fund.html">💰 Fund Us</a></li>
+                <li><a href="/complain.html">⚠️ Report Issue</a></li>
+                <li><a href="/rank.html">🏆 Rankings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>67 Million Tons Wasted Annually</h1>
+            <p>While millions go hungry, valuable food reaches landfills. Let's redistribute what we have surplus.</p>
+            
+            <div class="live-counter">
+                <p>🍽️ Meals Provided This Season</p>
+                <div class="number" id="liveMeals">0</div>
+                <p>Real-time impact from our donors</p>
+            </div>
+
+            <div style="margin: 2rem 0;">
+                <label for="citySelect" style="color: white; font-weight: 600; margin-right: 1rem;">Select Your City:</label>
+                <select id="citySelect" style="padding: 0.75rem; min-width: 200px; font-size: 1rem;">
+                    <option value="">-- Choose city --</option>
+                </select>
+            </div>
+
+            <div class="hero-controls">
+                <a href="/calc.html" class="btn btn-secondary btn-lg">📊 Calculate Waste</a>
+                <a href="/donate.html" class="btn btn-secondary btn-lg">🥗 Donate Vegetables</a>
+                <a href="/fund.html" class="btn btn-secondary btn-lg">💰 Fund Our Mission</a>
+                <a href="/complain.html" class="btn btn-danger btn-lg">⚠️ Report Waste</a>
+                <a href="/rank.html" class="btn btn-secondary btn-lg">🏆 See Rankings</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="alt">
+        <div class="container">
+            <h2>Our Impact</h2>
+            <div class="grid grid-4">
+                <div class="card">
+                    <div class="card-icon">🌾</div>
+                    <h3>Food Prevented</h3>
+                    <p id="wastePreventedKg" class="card-stat">1,250 kg</p>
+                    <p class="text-light">of waste diverted from landfills</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🍽️</div>
+                    <h3>Meals Provided</h3>
+                    <p id="mealsProvidedCount" class="card-stat">5,000+</p>
+                    <p class="text-light">healthy meals distributed</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Active Donors</h3>
+                    <p id="activeDonorsCount" class="card-stat">150+</p>
+                    <p class="text-light">committed partners</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Lives Impacted</h3>
+                    <p id="livesImpactedCount" class="card-stat">1,250+</p>
+                    <p class="text-light">people served</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section>
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-icon">1️⃣</div>
+                    <h3>Calculate Surplus</h3>
+                    <p>Use our waste calculator to identify excess food from your event or organization.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">2️⃣</div>
+                    <h3>List & Share</h3>
+                    <p>Post your surplus vegetables with details - type, quantity, expiry date, location.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">3️⃣</div>
+                    <h3>Connect & Deliver</h3>
+                    <p>Our network connects you with NGOs and communities ready to receive.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="alt">
+        <div class="container">
+            <h2>Why ASTITWA?</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>📊 Smart Calculation</h3>
+                    <p>AI-powered waste forecasting using event size, food type, and historical data to reduce surplus by up to 40%.</p>
+                </div>
+                <div class="card">
+                    <h3>🌍 Sustainable Impact</h3>
+                    <p>Every donation prevents environmental damage. Track your carbon offset and environmental benefit.</p>
+                </div>
+                <div class="card">
+                    <h3>🚀 Real-Time Urgency</h3>
+                    <p>High-priority alerts for perishables expiring soon, matching them with nearby recipients instantly.</p>
+                </div>
+                <div class="card">
+                    <h3>🏆 Leaderboard Recognition</h3>
+                    <p>Top donors recognized in our rankings. Build your brand while fighting hunger and waste.</p>
+                </div>
+                <div class="card">
+                    <h3>🔐 Secure & Verified</h3>
+                    <p>Food safety compliance and donor verification ensures quality and trust throughout the process.</p>
+                </div>
+                <div class="card">
+                    <h3>📱 Mobile-First Design</h3>
+                    <p>Seamlessly manage donations on-the-go with our responsive platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section>
+        <div class="container text-center">
+            <h2>Ready to Make an Impact?</h2>
+            <p style="font-size: 1.1rem; margin: 1rem 0 2rem; color: var(--text-light);">
+                Join thousands of donors fighting food waste in India. Every action counts.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/donate.html" class="btn btn-primary btn-lg">Start Donating</a>
+                <a href="/fund.html" class="btn btn-secondary btn-lg">Support Financially</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>ASTITWA - Food Waste Redistribution Platform</strong></p>
+            <p>Turning surplus into sustenance | Hackathon 2026</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                Transforming food waste into opportunity | Built with ❤️ for a sustainable future
+            </p>
+        </div>
+    </footer>
+
+    <script src="/static/js/common.js"></script>
+    <script>
+        // Populate city dropdown
+        document.addEventListener("DOMContentLoaded", function() {
+            populateCityDropdown(document.getElementById("citySelect"));
+        });
+
+        // Load stats
+        async function loadStats() {
+            try {
+                const stats = await apiCall("/api/stats");
+                document.getElementById("wastePreventedKg").textContent = formatNumber(Math.round(stats.waste_prevented_kg));
+                document.getElementById("mealsProvidedCount").textContent = formatNumber(stats.meals_provided);
+                document.getElementById("activeDonorsCount").textContent = formatNumber(stats.active_donors);
+                document.getElementById("livesImpactedCount").textContent = formatNumber(stats.lives_impacted);
+            } catch (error) {
+                console.error("Failed to load stats");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadStats);
+    </script>
+</body>
+</html>

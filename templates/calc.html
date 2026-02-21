@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Waste - ASTITWA</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">🌱 ASTITWA</a>
+            <ul class="menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/calc.html">📊 Calculate Waste</a></li>
+                <li><a href="/donate.html">🥗 Donate Vegetables</a></li>
+                <li><a href="/fund.html">💰 Fund Us</a></li>
+                <li><a href="/complain.html">⚠️ Report Issue</a></li>
+                <li><a href="/rank.html">🏆 Rankings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <section>
+        <div class="container" style="max-width: 600px;">
+            <h2>Food Waste Calculator</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+                Calculate suggested portions and identify waste risk for your event.
+            </p>
+
+            <form id="wasteForm">
+                <div class="form-group">
+                    <label for="peopleCount">👥 Number of People Attending *</label>
+                    <input type="number" id="peopleCount" name="peopleCount" min="1" required placeholder="e.g., 100">
+                </div>
+
+                <div class="form-group">
+                    <label for="chapatiKg">🫓 Chapati/Roti (kg) *</label>
+                    <input type="number" id="chapatiKg" name="chapatiKg" min="0" step="0.1" required placeholder="e.g., 10">
+                </div>
+
+                <div class="form-group">
+                    <label for="riceKg">🍚 Rice (kg) *</label>
+                    <input type="number" id="riceKg" name="riceKg" min="0" step="0.1" required placeholder="e.g., 15">
+                </div>
+
+                <div class="form-group">
+                    <label for="vegKg">🥬 Vegetables (kg) *</label>
+                    <input type="number" id="vegKg" name="vegKg" min="0" step="0.1" required placeholder="e.g., 12">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full btn-lg">Calculate Waste</button>
+            </form>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="hidden">
+                <h3 style="margin-top: 2rem; color: var(--primary-green);">📊 Analysis Results</h3>
+
+                <!-- Risk Alert -->
+                <div id="riskAlert"></div>
+
+                <!-- Suggested vs Actual -->
+                <div class="grid grid-2" style="margin-top: 1.5rem;">
+                    <div class="card">
+                        <h4 style="color: var(--primary-green);">✓ Recommended</h4>
+                        <table style="font-size: 0.95rem; margin-top: 1rem;">
+                            <tr>
+                                <td><strong>Rice:</strong></td>
+                                <td><strong id="suggestedRice">-</strong> kg</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chapati:</strong></td>
+                                <td><strong id="suggestedChapati">-</strong> kg</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vegetables:</strong></td>
+                                <td><strong id="suggestedVeg">-</strong> kg</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="color: var(--text-dark);">📝 Your Input</h4>
+                        <table style="font-size: 0.95rem; margin-top: 1rem;">
+                            <tr>
+                                <td><strong>Rice:</strong></td>
+                                <td><strong id="actualRice">-</strong> kg</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chapati:</strong></td>
+                                <td><strong id="actualChapati">-</strong> kg</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vegetables:</strong></td>
+                                <td><strong id="actualVeg">-</strong> kg</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Waste Analysis -->
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h4 style="color: var(--text-dark);">🗑️ Waste Analysis</h4>
+                    <table style="margin-top: 1rem;">
+                        <tr>
+                            <td><strong>Rice Waste:</strong></td>
+                            <td><strong id="riceWaste">-</strong> kg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chapati Waste:</strong></td>
+                            <td><strong id="chapatiWaste">-</strong> kg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vegetable Waste:</strong></td>
+                            <td><strong id="vegWaste">-</strong> kg</td>
+                        </tr>
+                        <tr style="border-top: 2px solid var(--border-color); margin-top: 1rem;">
+                            <td><strong>Total Waste:</strong></td>
+                            <td><strong id="totalWaste" style="color: var(--primary-green);">-</strong> kg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Waste Percentage:</strong></td>
+                            <td><strong id="wastePercentage" style="color: var(--primary-green);">-</strong> %</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Recommendation -->
+                <div class="card" style="margin-top: 1.5rem; background-color: var(--light-green); border: 2px solid var(--primary-green);">
+                    <h4 style="color: var(--dark-green);">💡 Recommendation</h4>
+                    <p id="recommendation" style="margin-top: 1rem; color: var(--dark-green); font-size: 1.05rem;"></p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                        💚 Have surplus? <a href="/donate.html" style="color: var(--primary-green); font-weight: 600;">Donate it here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>ASTITWA - Food Waste Redistribution Platform</strong></p>
+            <p>Smart Waste Calculation | Real-time Impact</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/common.js"></script>
+    <script>
+        const form = document.getElementById("wasteForm");
+        const resultsSection = document.getElementById("resultsSection");
+
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const peopleCount = parseInt(document.getElementById("peopleCount").value);
+            const chapatiKg = parseFloat(document.getElementById("chapatiKg").value);
+            const riceKg = parseFloat(document.getElementById("riceKg").value);
+            const vegKg = parseFloat(document.getElementById("vegKg").value);
+
+            try {
+                const response = await apiCall("/api/calculate-waste", "POST", {
+                    people_count: peopleCount,
+                    chapati_kg: chapatiKg,
+                    rice_kg: riceKg,
+                    veg_kg: vegKg
+                });
+
+                // Update actual values
+                document.getElementById("actualRice").textContent = response.actual.rice_kg;
+                document.getElementById("actualChapati").textContent = response.actual.chapati_kg;
+                document.getElementById("actualVeg").textContent = response.actual.veg_kg;
+
+                // Update suggested values
+                document.getElementById("suggestedRice").textContent = response.suggested.rice_kg;
+                document.getElementById("suggestedChapati").textContent = response.suggested.chapati_kg;
+                document.getElementById("suggestedVeg").textContent = response.suggested.veg_kg;
+
+                // Update waste values
+                document.getElementById("riceWaste").textContent = response.waste.rice_kg;
+                document.getElementById("chapatiWaste").textContent = response.waste.chapati_kg;
+                document.getElementById("vegWaste").textContent = response.waste.veg_kg;
+                document.getElementById("totalWaste").textContent = response.waste.total_kg;
+                document.getElementById("wastePercentage").textContent = response.waste.percentage;
+
+                // Show risk alert
+                const alertDiv = document.getElementById("riskAlert");
+                let alertType = "info";
+                let alertMessage = `Waste Risk: ${response.risk_level} - ${response.waste.percentage}% waste estimated`;
+                
+                if (response.risk_level === "HIGH") {
+                    alertType = "error";
+                } else if (response.risk_level === "MEDIUM") {
+                    alertType = "warning";
+                } else {
+                    alertType = "success";
+                }
+
+                alertDiv.innerHTML = `<div class="alert alert-${alertType}">⚠️ ${alertMessage}</div>`;
+
+                // Generate recommendation
+                let recommendation = "";
+                if (response.waste.total_kg > 0) {
+                    recommendation = `You have a surplus of <strong>${response.waste.total_kg} kg</strong> of food. 
+                    This could feed approximately <strong>${Math.round(response.waste.total_kg * 4)} people</strong>! 
+                    Consider donating this surplus through our platform.`;
+                } else {
+                    recommendation = "Great planning! Your estimated portions are accurate with minimal waste.";
+                }
+
+                document.getElementById("recommendation").innerHTML = recommendation;
+
+                // Show results
+                resultsSection.classList.remove("hidden");
+                resultsSection.scrollIntoView({ behavior: "smooth" });
+
+            } catch (error) {
+                showAlert("Error calculating waste. Please try again.", "error");
+            }
+        });
+    </script>
+</body>
+</html>

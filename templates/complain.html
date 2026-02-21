@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue - ASTITWA</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">🌱 ASTITWA</a>
+            <ul class="menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/calc.html">📊 Calculate Waste</a></li>
+                <li><a href="/donate.html">🥗 Donate Vegetables</a></li>
+                <li><a href="/fund.html">💰 Fund Us</a></li>
+                <li><a href="/complain.html">⚠️ Report Issue</a></li>
+                <li><a href="/rank.html">🏆 Rankings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <section>
+        <div class="container" style="max-width: 700px;">
+            <h2>⚠️ Report Food Waste Issue</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+                Help us identify and prevent food waste. Report instances of food being wasted in your area.
+            </p>
+
+            <div class="card">
+                <h3>📝 Issue Details</h3>
+                <form id="complaintForm">
+                    <div class="form-group">
+                        <label for="issueType">Issue Type *</label>
+                        <select id="issueType" name="issueType" required>
+                            <option value="">-- Select type --</option>
+                            <option value="Large-scale waste">Large-scale waste at event</option>
+                            <option value="Landfill dumping">Food dumped in landfill</option>
+                            <option value="Restaurant waste">Restaurant/hotel discarding food</option>
+                            <option value="Retail waste">Retail store wasting food</option>
+                            <option value="Institutional waste">School/office wasting food</option>
+                            <option value="Poor distribution">Poor food distribution</option>
+                            <option value="Other">Other concern</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Detailed Description *</label>
+                        <textarea id="description" name="description" required placeholder="Describe what you observed (e.g., quantity, type of food, how it's being wasted)..." rows="5"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location (City/Area) *</label>
+                        <select id="location" name="location" required>
+                            <option value="">-- Select city --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="complaintDate">Date of Incident *</label>
+                        <input type="date" id="complaintDate" name="complaintDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="complaintContact">Contact Number (Optional)</label>
+                        <input type="tel" id="complaintContact" name="complaintContact" placeholder="10-digit mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" id="followUp" name="followUp">
+                            I would like follow-up on this issue
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-full btn-lg">Submit Report</button>
+                </form>
+            </div>
+
+            <!-- Info Box -->
+            <div class="card" style="margin-top: 2rem; background-color: #f0f9ff; border-left: 4px solid #3b82f6;">
+                <h4 style="color: #1e40af;">ℹ️ What Happens Next?</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li>✓ Your report is logged in our system</li>
+                    <li>✓ Our team investigates the issue within 24 hours</li>
+                    <li>✓ We reach out to the organization/individual</li>
+                    <li>✓ Awareness campaign if large-scale waste</li>
+                    <li>✓ Follow-up to prevent future incidents</li>
+                </ul>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">
+                    All reports are confidential. We never disclose your identity without consent.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✅ Report Submitted</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <p id="successMessage"></p>
+            <div style="background-color: var(--bg-green); padding: 1rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+                <p><strong>Ticket Number:</strong></p>
+                <p id="ticketNumber" style="font-size: 1.2rem; color: var(--primary-green); font-weight: bold; margin-top: 0.5rem;"></p>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1rem;">
+                Keep this ticket number for reference. You can track the status of your report using this number.
+            </p>
+            <button class="btn btn-primary w-full" onclick="closeModal()">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>ASTITWA - Food Waste Redistribution Platform</strong></p>
+            <p>Report Waste | Drive Change | Create Impact</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/common.js"></script>
+    <script>
+        const form = document.getElementById("complaintForm");
+        const dateInput = document.getElementById("complaintDate");
+
+        // Set max date to today
+        dateInput.max = getTodayDate();
+
+        // Populate city dropdown
+        document.addEventListener("DOMContentLoaded", function() {
+            populateCityDropdown(document.getElementById("location"));
+        });
+
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const issueType = document.getElementById("issueType").value;
+            const description = document.getElementById("description").value;
+            const location = document.getElementById("location").value;
+            const complaintDate = document.getElementById("complaintDate").value;
+            const complaintContact = document.getElementById("complaintContact").value;
+
+            // Validate phone if provided
+            if (complaintContact && !isValidPhone(complaintContact)) {
+                showAlert("Please enter a valid 10-digit phone number", "error");
+                return;
+            }
+
+            try {
+                const response = await apiCall("/api/complaint", "POST", {
+                    description: `${issueType}: ${description}`,
+                    location: location,
+                    date: complaintDate,
+                    contact: complaintContact || null
+                });
+
+                document.getElementById("successMessage").innerHTML = `
+                    <p><strong>${response.message}</strong></p>
+                    <p style="margin-top: 1rem; color: var(--text-dark);">
+                        Thank you for helping us fight food waste. Your report will help us identify patterns and take corrective action.
+                    </p>
+                `;
+
+                document.getElementById("ticketNumber").textContent = response.ticket;
+
+                const modal = document.getElementById("successModal");
+                modal.classList.add("show");
+
+                // Reset form
+                form.reset();
+
+            } catch (error) {
+                showAlert("Error submitting report. Please try again.", "error");
+            }
+        });
+
+        function closeModal() {
+            document.getElementById("successModal").classList.remove("show");
+        }
+    </script>
+</body>
+</html>

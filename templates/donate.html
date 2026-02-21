@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Vegetables - ASTITWA</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">🌱 ASTITWA</a>
+            <ul class="menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/calc.html">📊 Calculate Waste</a></li>
+                <li><a href="/donate.html">🥗 Donate Vegetables</a></li>
+                <li><a href="/fund.html">💰 Fund Us</a></li>
+                <li><a href="/complain.html">⚠️ Report Issue</a></li>
+                <li><a href="/rank.html">🏆 Rankings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <section>
+        <div class="container">
+            <h2>🥗 Donate Fresh Vegetables & Food</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Sharing is caring. Donate your surplus fresh vegetables and food items to NGOs and communities in need.
+            </p>
+
+            <div class="grid grid-2">
+                <!-- Form -->
+                <div>
+                    <div class="card">
+                        <h3>📝 Donation Details</h3>
+                        <form id="donationForm">
+                            <div class="form-group">
+                                <label for="donorName">Full Name *</label>
+                                <input type="text" id="donorName" name="donorName" required placeholder="Your name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donorEmail">Email Address *</label>
+                                <input type="email" id="donorEmail" name="donorEmail" required placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="foodType">Food Type *</label>
+                                <select id="foodType" name="foodType" required>
+                                    <option value="">-- Select type --</option>
+                                    <option value="Vegetables">🥬 Vegetables (Mixed)</option>
+                                    <option value="Leafy Greens">🥗 Leafy Greens</option>
+                                    <option value="Root Vegetables">🥕 Root Vegetables</option>
+                                    <option value="Legumes">🫘 Legumes/Pulses</option>
+                                    <option value="Fruits">🍎 Fruits</option>
+                                    <option value="Cooked Food">🍜 Cooked Food</option>
+                                    <option value="Grains">🌾 Grains/Rice</option>
+                                    <option value="Dairy">🥛 Dairy Products</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quantity">Quantity (kg) *</label>
+                                <input type="number" id="quantity" name="quantity" min="0.5" step="0.1" required placeholder="e.g., 25">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expiryDays">Days Until Expiry *</label>
+                                <input type="number" id="expiryDays" name="expiryDays" min="0" max="30" required placeholder="e.g., 2">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Pickup Location (City) *</label>
+                                <select id="location" name="location" required>
+                                    <option value="">-- Select city --</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-full btn-lg">Check Urgency & Donate</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div>
+                    <div class="map-container">
+                        <div style="text-align: center; padding: 2rem; color: var(--text-light);">
+                            <p>📍 Map loading...</p>
+                            <p style="font-size: 0.9rem;">Active distribution centers and recipient locations will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Urgency Result -->
+            <div id="urgencySection" class="hidden" style="margin-top: 2rem;">
+                <div class="card" style="background-color: #fee2e2; border: 2px solid #dc2626;">
+                    <h3 style="color: #991b1b;">🚨 HIGH Urgency!!</h3>
+                    <p id="urgencyMessage" style="margin: 1rem 0;"></p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn btn-danger" onclick="submitDonation()">Confirm Donation</button>
+                        <button class="btn btn-secondary" onclick="closeForms()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✅ Donation Confirmed!</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div id="successMessage"></div>
+            <p style="margin-top: 1rem; text-align: center;">
+                Thank you for making a difference!
+            </p>
+            <button class="btn btn-primary w-full" onclick="closeModal()" style="margin-top: 1rem;">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>ASTITWA - Food Waste Redistribution Platform</strong></p>
+            <p>Donate Food | Save Lives | Reduce Waste</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="/static/js/common.js"></script>
+    <script>
+        let currentDonation = null;
+
+        // Populate city dropdown
+        document.addEventListener("DOMContentLoaded", function() {
+            populateCityDropdown(document.getElementById("location"));
+        });
+
+        const form = document.getElementById("donationForm");
+
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const donorName = document.getElementById("donorName").value;
+            const donorEmail = document.getElementById("donorEmail").value;
+            const foodType = document.getElementById("foodType").value;
+            const quantity = parseFloat(document.getElementById("quantity").value);
+            const expiryDays = parseInt(document.getElementById("expiryDays").value);
+            const location = document.getElementById("location").value;
+
+            // Store for submission
+            currentDonation = {
+                donor_name: donorName,
+                email: donorEmail,
+                food_type: foodType,
+                quantity_kg: quantity,
+                location: location,
+                expiry_days: expiryDays
+            };
+
+            try {
+                // Get urgency prediction
+                const urgencyResponse = await apiCall("/api/predict-urgency", "POST", currentDonation);
+
+                // Show urgency section
+                document.getElementById("urgencyMessage").innerHTML = `
+                    <p><strong>Score:</strong> ${(urgencyResponse.urgency_score * 100).toFixed(0)}%</p>
+                    <p><strong>Message:</strong> ${urgencyResponse.message}</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-light);">
+                        ${foodType} will be matched with nearby recipients within 2 hours.
+                    </p>
+                `;
+
+                const urgencySection = document.getElementById("urgencySection");
+                urgencySection.classList.remove("hidden");
+                urgencySection.scrollIntoView({ behavior: "smooth" });
+
+            } catch (error) {
+                showAlert("Error checking urgency. Please try again.", "error");
+            }
+        });
+
+        async function submitDonation() {
+            try {
+                const response = await apiCall("/api/donate-veg", "POST", currentDonation);
+
+                document.getElementById("successMessage").innerHTML = `
+                    <p><strong>Donation ID:</strong> ${response.donation_id}</p>
+                    <p><strong>Message:</strong> ${response.message}</p>
+                    <p style="margin-top: 1rem;"><strong>Impact:</strong> This donation will provide meals to approximately <strong>${response.meals_impact} people</strong>!</p>
+                `;
+
+                const modal = document.getElementById("successModal");
+                modal.classList.add("show");
+
+                // Reset form
+                form.reset();
+                document.getElementById("urgencySection").classList.add("hidden");
+
+            } catch (error) {
+                showAlert("Error submitting donation. Please try again.", "error");
+            }
+        }
+
+        function closeForms() {
+            document.getElementById("urgencySection").classList.add("hidden");
+            currentDonation = null;
+        }
+
+        function closeModal() {
+            document.getElementById("successModal").classList.remove("show");
+        }
+    </script>
+</body>
+</html>

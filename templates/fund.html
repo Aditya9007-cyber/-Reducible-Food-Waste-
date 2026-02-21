@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fund Donation - ASTITWA</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">🌱 ASTITWA</a>
+            <ul class="menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/calc.html">📊 Calculate Waste</a></li>
+                <li><a href="/donate.html">🥗 Donate Vegetables</a></li>
+                <li><a href="/fund.html">💰 Fund Us</a></li>
+                <li><a href="/complain.html">⚠️ Report Issue</a></li>
+                <li><a href="/rank.html">🏆 Rankings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <section class="alt">
+        <div class="container" style="max-width: 600px;">
+            <h2>💰 Financial Donation</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+                Your financial contribution helps us maintain our platform, coordinate distributions, and reach more communities.
+            </p>
+
+            <div class="card">
+                <!-- Impact Info -->
+                <div style="background-color: var(--light-green); padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem;">
+                    <h4 style="color: var(--dark-green); margin-bottom: 1rem;">Your Impact</h4>
+                    <ul style="list-style: none; color: var(--text-dark);">
+                        <li>✓ ₹100 = Operating costs for 10 donors</li>
+                        <li>✓ ₹500 = Logistics for 100 kg distribution</li>
+                        <li>✓ ₹1000 = Platform maintenance + support</li>
+                        <li>✓ ₹5000 = Weekly food distribution reach</li>
+                    </ul>
+                </div>
+
+                <h3>Quick Donation</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                    <button class="btn btn-secondary" onclick="selectAmount(100)">₹100</button>
+                    <button class="btn btn-secondary" onclick="selectAmount(500)">₹500</button>
+                    <button class="btn btn-secondary" onclick="selectAmount(1000)">₹1000</button>
+                    <button class="btn btn-secondary" onclick="selectAmount(5000)">₹5000</button>
+                </div>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <h3>Custom Donation</h3>
+                <form id="fundForm">
+                    <div class="form-group">
+                        <label for="fundName">Full Name *</label>
+                        <input type="text" id="fundName" name="fundName" required placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fundEmail">Email Address *</label>
+                        <input type="email" id="fundEmail" name="fundEmail" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fundContact">Contact Number *</label>
+                        <input type="tel" id="fundContact" name="fundContact" required placeholder="10-digit mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fundAge">Age (for compliance) *</label>
+                        <input type="number" id="fundAge" name="fundAge" min="18" max="120" required placeholder="18+">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fundAmount">Donation Amount (₹) *</label>
+                        <input type="number" id="fundAmount" name="fundAmount" min="100" step="10" required placeholder="Minimum ₹100">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" id="taxBenefit" name="taxBenefit">
+                            I would like tax exemption benefit (80G eligible)
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full btn-lg">Proceed to Payment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✅ Thank You!</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <p id="successMessage"></p>
+            <div style="background-color: var(--light-green); padding: 1rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+                <p><strong>Donation Details:</strong></p>
+                <p id="donationDetails"></p>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-light);">
+                A confirmation email will be sent shortly with your receipt and tax exemption certificate.
+            </p>
+            <button class="btn btn-primary w-full" onclick="closeModal()" style="margin-top: 1rem;">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>ASTITWA - Food Waste Redistribution Platform</strong></p>
+            <p>Your Support | Our Mission | Better Tomorrow</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/common.js"></script>
+    <script>
+        const form = document.getElementById("fundForm");
+
+        function selectAmount(amount) {
+            document.getElementById("fundAmount").value = amount;
+            document.getElementById("fundAmount").scrollIntoView({ behavior: "smooth" });
+        }
+
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const fundName = document.getElementById("fundName").value;
+            const fundEmail = document.getElementById("fundEmail").value;
+            const fundContact = document.getElementById("fundContact").value;
+            const fundAge = parseInt(document.getElementById("fundAge").value);
+            const fundAmount = parseFloat(document.getElementById("fundAmount").value);
+
+            // Validate
+            if (fundAmount < 100) {
+                showAlert("Minimum donation is ₹100", "error");
+                return;
+            }
+
+            if (!isValidPhone(fundContact)) {
+                showAlert("Please enter a valid 10-digit phone number", "error");
+                return;
+            }
+
+            try {
+                const response = await apiCall("/api/fund-donate", "POST", {
+                    name: fundName,
+                    email: fundEmail,
+                    contact: fundContact,
+                    age: fundAge,
+                    amount: fundAmount
+                });
+
+                document.getElementById("successMessage").innerHTML = `
+                    <p><strong>${response.message}</strong></p>
+                    <p style="margin-top: 1rem;">${response.tax_benefit}</p>
+                    <p style="margin-top: 1rem; color: var(--text-light); font-size: 0.95rem;">
+                        Your generosity will help us distribute surplus food to ${Math.round(fundAmount / 5)} people in need.
+                    </p>
+                `;
+
+                document.getElementById("donationDetails").innerHTML = `
+                    <tr style="display: flex; justify-content: space-between;">
+                        <span>Amount Donated:</span>
+                        <span><strong>${formatCurrency(fundAmount)}</strong></span>
+                    </tr>
+                    <tr style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                        <span>Donation ID:</span>
+                        <span><strong>${response.donation_id}</strong></span>
+                    </tr>
+                `;
+
+                const modal = document.getElementById("successModal");
+                modal.classList.add("show");
+
+                // Reset form
+                form.reset();
+
+            } catch (error) {
+                showAlert("Error processing donation. Please try again.", "error");
+            }
+        });
+
+        function closeModal() {
+            document.getElementById("successModal").classList.remove("show");
+        }
+    </script>
+</body>
+</html>

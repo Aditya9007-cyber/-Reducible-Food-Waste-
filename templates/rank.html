@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rankings - ASTITWA</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">🌱 ASTITWA</a>
+            <ul class="menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/calc.html">📊 Calculate Waste</a></li>
+                <li><a href="/donate.html">🥗 Donate Vegetables</a></li>
+                <li><a href="/fund.html">💰 Fund Us</a></li>
+                <li><a href="/complain.html">⚠️ Report Issue</a></li>
+                <li><a href="/rank.html">🏆 Rankings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <section>
+        <div class="container">
+            <h2>🏆 Top Donors Leaderboard</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+                Meet the heroes fighting food waste. Recognizing our most generous donors.
+            </p>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-3" style="margin-bottom: 3rem;">
+                <div class="card">
+                    <h4 style="color: var(--primary-green);">Total Donations</h4>
+                    <p style="font-size: 2rem; font-weight: bold; margin-top: 0.5rem;" id="totalDonations">-</p>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">kg of food</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--primary-green);">Active Donors</h4>
+                    <p style="font-size: 2rem; font-weight: bold; margin-top: 0.5rem;" id="totalDonorsCount">-</p>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">on the platform</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--primary-green);">Meals Provided</h4>
+                    <p style="font-size: 2rem; font-weight: bold; margin-top: 0.5rem;" id="totalMealsCount">-</p>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">to communities</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid grid-2">
+                <div class="chart-container">
+                    <canvas id="donationsChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Leaderboard Table -->
+            <div style="margin-top: 3rem;">
+                <h3 style="color: var(--dark-green); margin-bottom: 1.5rem;">📊 Top 8 Donors</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">Rank</th>
+                                <th style="width: 30%;">Organization</th>
+                                <th style="width: 20%;">Food Donated (kg)</th>
+                                <th style="width: 20%;">Donations</th>
+                                <th style="width: 20%;">City</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardTable">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 2rem;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recognition Section -->
+            <div class="grid grid-2" style="margin-top: 3rem;">
+                <div class="card" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: white;">
+                    <h4>🥇 Top Donor Badge</h4>
+                    <p style="margin-top: 1rem;">
+                        Organizations in top 5 receive special recognition and tax benefits. Featured on our website and social media.
+                    </p>
+                </div>
+                <div class="card" style="background: linear-gradient(135deg, #38a169 0%, #22c55e 100%); color: white;">
+                    <h4>💚 Green Supporter</h4>
+                    <p style="margin-top: 1rem;">
+                        All donors receive monthly impact reports and certificates of appreciation. Join a community making real change.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="alt">
+        <div class="container">
+            <h2>📍 Distribution Network</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+                Visualizing our donation pickup points and distribution centers across the country.
+            </p>
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>ASTITWA - Food Waste Redistribution Platform</strong></p>
+            <p>Celebrate Donors | Track Impact | Build Community</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="/static/js/common.js"></script>
+    <script>
+        let donationsChart = null;
+        let impactChart = null;
+
+        // Load rankings data
+        async function loadRankings() {
+            try {
+                const response = await apiCall("/api/rankings");
+                
+                // Update stats
+                document.getElementById("totalDonations").textContent = formatNumber(Math.round(response.total_donations));
+                document.getElementById("totalDonorsCount").textContent = formatNumber(response.total_donors);
+                document.getElementById("totalMealsCount").textContent = formatNumber(response.meals_provided);
+
+                // Update leaderboard table
+                const tbody = document.getElementById("leaderboardTable");
+                tbody.innerHTML = "";
+
+                response.top_donors.forEach((donor) => {
+                    const row = document.createElement("tr");
+                    
+                    let medal = "";
+                    if (donor.rank === 1) medal = "🥇";
+                    else if (donor.rank === 2) medal = "🥈";
+                    else if (donor.rank === 3) medal = "🥉";
+
+                    row.innerHTML = `
+                        <td style="text-align: center; font-weight: bold;">
+                            ${medal} #${donor.rank}
+                        </td>
+                        <td style="font-weight: 600;">${donor.name}</td>
+                        <td style="text-align: center;">
+                            <span class="badge badge-success">${donor.food_kg} kg</span>
+                        </td>
+                        <td style="text-align: center;">${donor.donations}</td>
+                        <td>${donor.city}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                // Create charts
+                createCharts(response.top_donors);
+                
+                // Create map
+                createMap(response.top_donors);
+
+            } catch (error) {
+                console.error("Failed to load rankings", error);
+            }
+        }
+
+        function createCharts(donors) {
+            // Donations Chart
+            const ctx1 = document.getElementById("donationsChart").getContext("2d");
+            if (donationsChart) donationsChart.destroy();
+
+            donationsChart = new Chart(ctx1, {
+                type: "bar",
+                data: {
+                    labels: donors.slice(0, 8).map(d => d.name),
+                    datasets: [{
+                        label: "Food Donated (kg)",
+                        data: donors.slice(0, 8).map(d => d.food_kg),
+                        backgroundColor: [
+                            "#fbbf24",
+                            "#a3e635",
+                            "#60a5fa",
+                            "#f87171",
+                            "#2dd4bf",
+                            "#c084fc",
+                            "#fb923c",
+                            "#4ade80"
+                        ],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: { font: { size: 12 } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: "kg" }
+                        }
+                    }
+                }
+            });
+
+            // Impact Chart
+            const ctx2 = document.getElementById("impactChart").getContext("2d");
+            if (impactChart) impactChart.destroy();
+
+            impactChart = new Chart(ctx2, {
+                type: "doughnut",
+                data: {
+                    labels: donors.slice(0, 5).map(d => d.name),
+                    datasets: [{
+                        data: donors.slice(0, 5).map(d => d.donations),
+                        backgroundColor: [
+                            "#38a169",
+                            "#22c55e",
+                            "#86efac",
+                            "#c6f6d5",
+                            "#dcfce7"
+                        ],
+                        borderWidth: 2,
+                        borderColor: "#ffffff"
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: "bottom"
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ": " + context.parsed + " donations";
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createMap(donors) {
+            const map = L.map("map").setView([20.5937, 78.9629], 4);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: "© OpenStreetMap contributors",
+                maxZoom: 18
+            }).addTo(map);
+
+            // City coordinates
+            const cityCoords = {
+                "Delhi": [28.7041, 77.1025],
+                "Mumbai": [19.0760, 72.8777],
+                "Bangalore": [12.9716, 77.5946],
+                "Pune": [18.5204, 73.8567],
+                "Chennai": [13.0827, 80.2707],
+                "Hyderabad": [17.3850, 78.4867],
+                "Ahmedabad": [23.0225, 72.5714],
+                "Jaipur": [26.9124, 75.7873]
+            };
+
+            // Add markers for top donors
+            donors.slice(0, 8).forEach(donor => {
+                const coords = cityCoords[donor.city];
+                if (coords) {
+                    const marker = L.circleMarker(coords, {
+                        radius: 8 + (donor.rank * 2),
+                        fillColor: donor.rank <= 3 ? "#fbbf24" : "#38a169",
+                        color: "#ffffff",
+                        weight: 2,
+                        opacity: 0.8,
+                        fillOpacity: 0.8
+                    });
+
+                    marker.bindPopup(`
+                        <strong>#${donor.rank} ${donor.name}</strong><br>
+                        📍 ${donor.city}<br>
+                        🥬 ${donor.food_kg} kg donated<br>
+                        🎁 ${donor.donations} donations
+                    `);
+
+                    marker.addTo(map);
+                }
+            });
+        }
+
+        // Load on page load
+        document.addEventListener("DOMContentLoaded", loadRankings);
+    </script>
+</body>
+</html>

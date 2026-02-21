@@ -1,0 +1,59 @@
+🚀 ASTITWA - QUICKEST START GUIDE
+
+═══════════════════════════════════════════════════════════════
+
+WINDOWS USERS:
+1. Double-click: START.bat
+2. Wait 30 seconds for server to start
+3. Open: http://localhost:8000
+DONE! ✅
+
+═══════════════════════════════════════════════════════════════
+
+LINUX/MAC USERS:
+1. chmod +x START.sh
+2. ./START.sh
+3. Open: http://localhost:8000
+DONE! ✅
+
+═══════════════════════════════════════════════════════════════
+
+MANUAL SETUP (ANY OS):
+1. Open terminal in this folder
+2. pip install -r requirements.txt
+3. python app.py
+4. Open: http://localhost:8000
+DONE! ✅
+
+═══════════════════════════════════════════════════════════════
+
+WHAT YOU'LL SEE:
+✓ Landing page with live counter
+✓ Navigation menu with 6 sections
+✓ Calculate waste button
+✓ Donate vegetables form
+✓ Fund donation page
+✓ Report complaints
+✓ View rankings & charts
+✓ Interactive map
+
+═══════════════════════════════════════════════════════════════
+
+PORT: 8000
+URL: http://localhost:8000
+
+To stop: Press CTRL+C
+
+═══════════════════════════════════════════════════════════════
+
+DOCUMENTATION:
+- README.md              (Overview & features)
+- SETUP.md              (Detailed setup)
+- DEPLOYMENT.md         (Deployment guide)
+- SUBMISSION.md         (Project summary)
+
+═══════════════════════════════════════════════════════════════
+
+That's it! Enjoy your Hackathon MVP! 🎉
+
+Built with ❤️ for food waste redistribution
